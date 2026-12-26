@@ -1,6 +1,0 @@
-id,treatment_name,category,price_range,duration,description,insurance_notes
-1,Routine Checkup & Cleaning,General,500 - 1000 INR,30 mins,Gentle checkup with digital scan and ultrasonic scaling.,Covered by most standard plans
-2,Teeth Whitening,Cosmetic,4500 - 8000 INR,45 mins,In-clinic safe whitening for a brighter natural smile.,Cosmetic - typically not covered
-3,Metal / Ceramic Braces,Orthodontics,25000 - 45000 INR,60 mins,Initial consultation and alignment fitting with EMI options.,Partial coverage on select plans
-4,Kids Dental Checkup,Pediatric,400 - 800 INR,25 mins,Calm and friendly checkup with fluoride protection.,Covered by family plans
-5,Dental Implant Consultation,Implants,1000 INR (Implant from 25000 INR),45 mins,3D assessment and gentle treatment planning.,Check provider for surgical coverage
