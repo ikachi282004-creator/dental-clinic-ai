@@ -1,0 +1,15 @@
+[
+  {
+    "_id": "1798145935905",
+    "clientId": "brightsmile-indore",
+    "bookingRef": "BS-C2EX3",
+    "patientName": "id",
+    "phone": "65",
+    "service": "undefined",
+    "date": "2026-12-24",
+    "slot": "10:00 AM",
+    "notes": "",
+    "status": "confirmed",
+    "createdAt": "2026-12-24T20:58:55.905Z"
+  }
+]
