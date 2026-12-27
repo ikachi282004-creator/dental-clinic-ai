@@ -142,9 +142,15 @@
       color: #fff;
       width: 30px;
       height: 30px;
+      min-width: 30px;
       border-radius: 50%;
       cursor: pointer;
       font-size: 1rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
     }
     .bs-privacy {
       background: #f4f9f9;
@@ -235,22 +241,6 @@
       padding: 0 16px;
       font-weight: 600;
       cursor: pointer;
-    }
-     .bs-close {
-      background: rgba(255,255,255,0.2);
-      border: none;
-      color: #fff;
-      width: 30px;
-      height: 30px;
-      min-width: 30px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1rem;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
     }
   `;
   document.head.appendChild(style);
@@ -360,14 +350,17 @@
       const data = await res.json();
       let replyText = data.reply || 'Sorry, please try again.';
 
-      // Sync with 3D booking modal automatically
+      // Only open 3D booking modal if the USER explicitly asked to book
+      const userWantsBooking = /\b(book|booking|appointment|schedule|reserve|slot|حجز|موعد)\b/i.test(text);
       if (replyText.includes('[OPEN_BOOKING]')) {
         replyText = replyText.replace(/\[OPEN_BOOKING\]/g, '').trim();
-        setTimeout(() => {
-          if (typeof window.openBookingModal === 'function') {
-            window.openBookingModal();
-          }
-        }, 650);
+        if (userWantsBooking) {
+          setTimeout(() => {
+            if (typeof window.openBookingModal === 'function') {
+              window.openBookingModal();
+            }
+          }, 650);
+        }
       }
 
       typing.remove();

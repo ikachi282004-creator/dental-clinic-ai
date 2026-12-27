@@ -114,7 +114,9 @@
   <!-- TAB 1: APPOINTMENTS -->
   <div class="tab-panel active" id="tab-appointments">
     <div class="stats-grid">
-      <div class="card"><div class="stat-label">Active Bookings</div><div class="stat-value" id="totalAppointments">0</div></div>
+      <div class="card"><div class="stat-label">Active Bookings</div><div class="stat-value" id="activeAppointments">0</div></div>
+      <div class="card"><div class="stat-label">Completed</div><div class="stat-value" id="completedAppointments">0</div></div>
+      <div class="card"><div class="stat-label">Total Bookings</div><div class="stat-value" id="totalAppointments">0</div></div>
       <div class="card"><div class="stat-label">Total AI Chats</div><div class="stat-value" id="totalChats">0</div></div>
       <div class="card"><div class="stat-label">WhatsApp Clicks</div><div class="stat-value" id="whatsappClicks">0</div></div>
     </div>
@@ -219,8 +221,17 @@
         apiFetch('/api/data/faqs')
       ]);
 
+      const apptList = appts.appointments || [];
+
+      // Always compute accurate counts from the full appointments list as fallback
+      const activeCount = analytics.activeAppointments ?? apptList.filter(a => a.status === 'pending' || a.status === 'confirmed').length;
+      const completedCount = analytics.completedAppointments ?? apptList.filter(a => a.status === 'completed').length;
+      const totalCount = analytics.totalAppointments ?? apptList.filter(a => a.status !== 'cancelled').length;
+
       document.getElementById('dbNotice').style.display = analytics.dbConnected ? 'none' : 'block';
-      document.getElementById('totalAppointments').textContent = analytics.totalAppointments ?? 0;
+      document.getElementById('activeAppointments').textContent = activeCount;
+      document.getElementById('completedAppointments').textContent = completedCount;
+      document.getElementById('totalAppointments').textContent = totalCount;
       document.getElementById('totalChats').textContent = analytics.totalChats ?? 0;
       document.getElementById('whatsappClicks').textContent = analytics.whatsappClicks ?? 0;
 
@@ -234,7 +245,6 @@
         ? recList.map(c => `<li><strong>Q:</strong> ${c.question}<br><span style="color:#475569;font-size:0.83rem;"><strong>Toothy:</strong> ${(c.reply || '').slice(0, 120)}${(c.reply || '').length > 120 ? '...' : ''}</span></li>`).join('')
         : '<li>No chats logged yet.</li>';
 
-      const apptList = appts.appointments || [];
       document.getElementById('appointmentsBody').innerHTML = apptList.length
         ? apptList.map(a => `
             <tr>
